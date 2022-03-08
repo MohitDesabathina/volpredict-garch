@@ -18,3 +18,14 @@ def synthetic(seed,noise):
     s=noise/100
     return z*np.sqrt(v),v*np.exp(s*g.normal(size=len(z))-s*s/2)
 
+def parse(raw):
+    if len(raw)>100000:
+        raise ValueError
+    rows=list(csv.reader(io.StringIO(raw.decode('utf-8-sig')),strict=True))
+    if not 501<=len(rows)<=2001 or rows[0]!=['return','rv'] or any(len(r)!=2 for r in rows[1:]):
+        raise ValueError
+    y,v=np.array(rows[1:],float).T
+    if not ((abs(y)<=30)&(v>=.0001)&(v<=1000)).all() or min(y.std(),v.std())<1e-6:
+        raise ValueError
+    return y,v
+
