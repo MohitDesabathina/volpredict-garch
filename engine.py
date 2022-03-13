@@ -29,3 +29,16 @@ def parse(raw):
         raise ValueError
     return y,v
 
+def path(kind,p,y,init):
+    # Output includes the one-step forecast beyond the last available return.
+    w,a,b,g=p
+    if kind=='EGARCH':
+        out=[math.log(init)]
+        for r in y:
+            z=r*math.exp(-.5*out[-1])
+            h=w+a*(abs(z)-math.sqrt(2/math.pi))+g*z+b*out[-1]
+            out.append(max(-16.,min(16.,h)))
+        return np.exp(out)
+    shocks=w+(a+g*(y<0))*y**2
+    return np.r_[init,lfilter([1.],[1.,-b],shocks,zi=[b*init])[0]]
+
