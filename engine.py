@@ -42,3 +42,30 @@ def path(kind,p,y,init):
     shocks=w+(a+g*(y<0))*y**2
     return np.r_[init,lfilter([1.],[1.,-b],shocks,zi=[b*init])[0]]
 
+def nll(y,v):
+    return .5*np.sum(np.log(2*np.pi*v)+y**2/v)
+
+def fit(kind,y):
+    init=np.mean(y[:50]**2)
+    if init<1e-7:
+        raise ValueError
+    def unpack(q):
+        w,a,b,g=q
+        if kind!='EGARCH':
+            b*=.999-a-g/2
+        return w,a,b,g
+    if kind=='EGARCH':
+        start=[0,.15,.9,0]
+        bounds=[(-3,3),(0,.7),(0,.998),(-.4,.4)]
+    else:
+        start=[init*.05,.08,.94,0.]
+        bounds=[(1e-6,100),(0,.55),(0,1),(0,.6 if kind=='GJR' else 0)]
+    def obj(q):
+        return nll(y,path(kind,unpack(q),y,init)[:-1])/len(y)
+    res=minimize(obj,start,method='L-BFGS-B',bounds=bounds,options={'maxls':50})
+    if not res.success:
+        res=minimize(obj,start,method='Powell',bounds=bounds)
+    if not res.success or not np.isfinite(res.fun):
+        raise ValueError
+    return unpack(res.x),init
+
