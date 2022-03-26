@@ -69,3 +69,17 @@ def fit(kind,y):
         raise ValueError
     return unpack(res.x),init
 
+def forecast(y,rv):
+    X=np.column_stack([np.ones(len(rv)),*[pd.Series(rv).rolling(n).mean().shift().to_numpy() for n in [1,5,22]]])
+    blocks=[]
+    for i in range(len(y)-100,len(y),25):
+        start=i-400
+        preds=[X[i:i+25,-1]]
+        for kind in names[1:4]:
+            p,init=fit(kind,y[start:i])
+            preds.append(path(kind,p,y[start:i+24],init)[400:])
+        coeff=np.linalg.lstsq(X[start+22:i],rv[start+22:i],rcond=None)[0]
+        preds.append(np.maximum(1e-6,X[i:i+25]@coeff))
+        blocks.append(np.column_stack(preds))
+    return np.vstack(blocks)
+
