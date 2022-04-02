@@ -83,3 +83,10 @@ def forecast(y,rv):
         blocks.append(np.column_stack(preds))
     return np.vstack(blocks)
 
+def dm(x):
+    z=x-x.mean()
+    var=z@z
+    for i in range(1,6):
+        var+=2*(1-i/6)*(z[i:]@z[:-i])
+    return float(2*ndtr(-abs(x.sum())/np.sqrt(var))) if var>1e-14 else np.nan
+
