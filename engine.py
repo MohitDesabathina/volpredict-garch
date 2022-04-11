@@ -90,3 +90,18 @@ def dm(x):
         var+=2*(1-i/6)*(z[i:]@z[:-i])
     return float(2*ndtr(-abs(x.sum())/np.sqrt(var))) if var>1e-14 else np.nan
 
+def evaluate(y,rv):
+    f=forecast(y,rv)
+    ratio=rv[-100:,None]/f
+    loss=ratio-np.log(ratio)-1
+    m=MCS(pd.DataFrame(loss,columns=names),size=.1,reps=499,block_size=6,seed=17)
+    m.compute()
+    risk=ndtri(.01)*np.sqrt(f)
+    table=pd.DataFrame({'QLIKE':loss.mean(0),'DM p':[dm(x-loss[:,0]) for x in loss.T],
+        '90% set':[name in m.included for name in names],'1% breaches':(y[-100:,None]<risk).sum(0)},index=names)
+    frame=pd.DataFrame(f,columns=names)
+    frame['RV']=rv[-100:]
+    frame['Return']=y[-100:]
+    for i,k in enumerate(names):
+        frame[k+' 1% quantile']=risk[:,i]
+    return table,frame
