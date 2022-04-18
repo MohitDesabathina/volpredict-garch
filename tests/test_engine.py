@@ -1,0 +1,16 @@
+import pytest
+from engine import *
+from arch.univariate import GARCH,EGARCH,Normal
+
+@pytest.mark.parametrize('kind',names[1:4])
+def test_arch(kind):
+    y,_=synthetic(17,20)
+    a=GARCH(p=1,o=int(kind=='GJR'),q=1) if kind!='EGARCH' else EGARCH(p=1,o=1,q=1)
+    p=np.array([.01,.12,.86,0 if kind=='GARCH' else .04])
+    params=p[:3] if kind=='GARCH' else p[[0,1,3,2]]
+    ref=a.compute_variance(params,y,np.empty_like(y),a.backcast(y),a.variance_bounds(y))
+    init=ref[0]
+    v=path(kind,p,y,init)[:-1]
+    np.testing.assert_allclose(v,ref,atol=1e-9)
+    assert nll(y,v)==pytest.approx(-Normal().loglikelihood([],y,ref))
+
