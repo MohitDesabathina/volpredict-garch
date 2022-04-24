@@ -14,3 +14,13 @@ def test_arch(kind):
     np.testing.assert_allclose(v,ref,atol=1e-9)
     assert nll(y,v)==pytest.approx(-Normal().loglikelihood([],y,ref))
 
+def test_future():
+    y,v=synthetic(17,20)
+    first=forecast(y,v)
+    y[-37:]*=1.4
+    v[-37:]*=2
+    second=forecast(y,v)
+    np.testing.assert_allclose(first[:64],second[:64])
+    assert first[0,0]==pytest.approx(v[-122:-100].mean())
+    assert (first>0).all()
+
