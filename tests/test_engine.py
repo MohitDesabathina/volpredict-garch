@@ -24,3 +24,17 @@ def test_future():
     assert first[0,0]==pytest.approx(v[-122:-100].mean())
     assert (first>0).all()
 
+def test_metrics():
+    y,v=synthetic(17,20)
+    t,f=evaluate(y,v)
+    from diagnostics import refits
+    for model in t.index[1:]:
+        blocks,curve=refits(f,model)
+        assert blocks["Breaches"].sum()==t.loc[model,"1% breaches"]
+        assert curve[100]/100==pytest.approx(t.QLIKE.Naive-t.QLIKE[model])
+        assert blocks["Mean reduction"].mean()==pytest.approx(curve[100]/100)
+    assert t['90% set'].any() and t.QLIKE.min()>=0
+    assert (t['1% breaches']>=0).all()
+    assert np.allclose(f['GJR 1% quantile'],ndtri(.01)*np.sqrt(f.GJR))
+    assert dm(np.arange(100.))<.01
+
