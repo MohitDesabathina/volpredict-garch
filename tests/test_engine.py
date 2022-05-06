@@ -38,3 +38,9 @@ def test_metrics():
     assert np.allclose(f['GJR 1% quantile'],ndtri(.01)*np.sqrt(f.GJR))
     assert dm(np.arange(100.))<.01
 
+def test_parse():
+    raw=('return,rv\n'+'1,1\n2,2\n'*250).encode()
+    assert len(parse(raw)[0])==500
+    for b in (b'',raw.replace(b'2,2',b'nan,1'),raw.replace(b'1,1',b'1,-1'),raw+b'bad'):
+        with pytest.raises(ValueError):
+            parse(b)
