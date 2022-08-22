@@ -1,0 +1,344 @@
+[
+  {
+    "package": "altair",
+    "version": "6.4.0",
+    "url": "https://pypi.org/pypi/altair/6.4.0/json",
+    "license": "BSD-3-Clause",
+    "vulnerabilities": []
+  },
+  {
+    "package": "anyio",
+    "version": "4.17.0",
+    "url": "https://pypi.org/pypi/anyio/4.17.0/json",
+    "license": "MIT",
+    "vulnerabilities": []
+  },
+  {
+    "package": "arch",
+    "version": "9.0.0",
+    "url": "https://pypi.org/pypi/arch/9.0.0/json",
+    "license": "NCSA",
+    "vulnerabilities": []
+  },
+  {
+    "package": "attrs",
+    "version": "26.1.0",
+    "url": "https://pypi.org/pypi/attrs/26.1.0/json",
+    "license": "MIT",
+    "vulnerabilities": []
+  },
+  {
+    "package": "certifi",
+    "version": "2026.11.20",
+    "url": "https://pypi.org/pypi/certifi/2026.11.20/json",
+    "license": "MPL-2.0",
+    "vulnerabilities": []
+  },
+  {
+    "package": "charset-normalizer",
+    "version": "3.5.3",
+    "url": "https://pypi.org/pypi/charset-normalizer/3.5.3/json",
+    "license": "MIT",
+    "vulnerabilities": []
+  },
+  {
+    "package": "click",
+    "version": "8.5.1",
+    "url": "https://pypi.org/pypi/click/8.5.1/json",
+    "license": "BSD-3-Clause",
+    "vulnerabilities": []
+  },
+  {
+    "package": "colorama",
+    "version": "0.4.6",
+    "url": "https://pypi.org/pypi/colorama/0.4.6/json",
+    "license": "BSD License",
+    "vulnerabilities": []
+  },
+  {
+    "package": "formulaic",
+    "version": "1.2.2",
+    "url": "https://pypi.org/pypi/formulaic/1.2.2/json",
+    "license": "MIT",
+    "vulnerabilities": []
+  },
+  {
+    "package": "h11",
+    "version": "0.16.0",
+    "url": "https://pypi.org/pypi/h11/0.16.0/json",
+    "license": "MIT",
+    "vulnerabilities": []
+  },
+  {
+    "package": "idna",
+    "version": "3.22",
+    "url": "https://pypi.org/pypi/idna/3.22/json",
+    "license": "BSD-3-Clause",
+    "vulnerabilities": []
+  },
+  {
+    "package": "iniconfig",
+    "version": "2.3.1",
+    "url": "https://pypi.org/pypi/iniconfig/2.3.1/json",
+    "license": "MIT",
+    "vulnerabilities": []
+  },
+  {
+    "package": "interface_meta",
+    "version": "2.0.1",
+    "url": "https://pypi.org/pypi/interface_meta/2.0.1/json",
+    "license": "MIT",
+    "vulnerabilities": []
+  },
+  {
+    "package": "itsdangerous",
+    "version": "2.2.0",
+    "url": "https://pypi.org/pypi/itsdangerous/2.2.0/json",
+    "license": "BSD License",
+    "vulnerabilities": []
+  },
+  {
+    "package": "Jinja2",
+    "version": "3.1.6",
+    "url": "https://pypi.org/pypi/Jinja2/3.1.6/json",
+    "license": "BSD License",
+    "vulnerabilities": []
+  },
+  {
+    "package": "jsonschema",
+    "version": "4.26.0",
+    "url": "https://pypi.org/pypi/jsonschema/4.26.0/json",
+    "license": "MIT",
+    "vulnerabilities": []
+  },
+  {
+    "package": "jsonschema-specifications",
+    "version": "2025.9.1",
+    "url": "https://pypi.org/pypi/jsonschema-specifications/2025.9.1/json",
+    "license": "MIT",
+    "vulnerabilities": []
+  },
+  {
+    "package": "MarkupSafe",
+    "version": "3.0.4",
+    "url": "https://pypi.org/pypi/MarkupSafe/3.0.4/json",
+    "license": "BSD-3-Clause",
+    "vulnerabilities": []
+  },
+  {
+    "package": "narwhals",
+    "version": "2.31.0",
+    "url": "https://pypi.org/pypi/narwhals/2.31.0/json",
+    "license": "MIT",
+    "vulnerabilities": []
+  },
+  {
+    "package": "numpy",
+    "version": "2.6.0",
+    "url": "https://pypi.org/pypi/numpy/2.6.0/json",
+    "license": "BSD-3-Clause AND 0BSD AND MIT AND CC0-1.0",
+    "vulnerabilities": []
+  },
+  {
+    "package": "packaging",
+    "version": "26.4",
+    "url": "https://pypi.org/pypi/packaging/26.4/json",
+    "license": "Apache-2.0 OR BSD-2-Clause",
+    "vulnerabilities": []
+  },
+  {
+    "package": "pandas",
+    "version": "3.1.2",
+    "url": "https://pypi.org/pypi/pandas/3.1.2/json",
+    "license": "BSD-3-Clause",
+    "vulnerabilities": []
+  },
+  {
+    "package": "patsy",
+    "version": "1.0.3",
+    "url": "https://pypi.org/pypi/patsy/1.0.3/json",
+    "license": "2-clause BSD",
+    "vulnerabilities": []
+  },
+  {
+    "package": "pillow",
+    "version": "13.0.0",
+    "url": "https://pypi.org/pypi/pillow/13.0.0/json",
+    "license": "MIT-CMU",
+    "vulnerabilities": [
+      {
+        "aliases": [
+          "CVE-2026-137940"
+        ],
+        "details": "### Summary\nImageMath's integer divide and modulo operators guard against a zero divisor but not against `INT32_MIN` divided by `-1`, which overflows and raises a hardware divide exception. A mode-`I` image carrying `INT32_MIN` is obtainable from a crafted TIFF, so an application that runs an ImageMath divide or modulo against a `-1` operand can be crashed.\n\n### Details\nThe macros check only `v2 != 0`:\n\n- `src/_imagingmath.c:86` for `DIV_I`\n- `src/_imagingmath.c:89` for `MOD_I`\n- `src/_imagingmath.c:125-126` instantiate them over `INT32`\n\n`INT32_MIN % -1` and `INT32_MIN / -1` overflow and trap. Mode `I` (signed 32-bit) comes from a TIFF with `SampleFormat=2` and `BitsPerSample=32`:\n\n- `src/PIL/TiffImagePlugin.py:198`\n\n### PoC\n```python\nfrom PIL import Image, ImageMath\n\n# Mode \"I\" holds signed 32-bit pixels and is producible from a crafted TIFF.\na = Image.new(\"I\", (1, 1)); a.putpixel((0, 0), -2147483648)   # INT32_MIN\nb = Image.new(\"I\", (1, 1)); b.putpixel((0, 0), -1)\nImageMath.lambda_eval(lambda args: args[\"a\"] % args[\"b\"], a=a, b=b)\n```\n\nRun it:\n```\n$ python 06_poc.py\nFloating point exception (core dumped)\n```\n\nObserved on a source build of commit `3e2ab96`.\n\nUnder AddressSanitizer:\n```\n==ERROR: AddressSanitizer: FPE on unknown address (pc ... in mod_I)\n    #0 mod_I    src/_imagingmath.c:126\n    #1 _binop   src/_imagingmath.c:247\nSUMMARY: AddressSanitizer: FPE src/_imagingmath.c:126 in mod_I\n```\nLine 126 is the `BINOP(mod_I, MOD_I, INT32)` instantiation of the `MOD_I` macro from line 89.\n\n### Impact\nCWE-190 leading to SIGFPE. Any application that performs an ImageMath divide or modulo with a `-1` operand on pixels from an untrusted mode-`I` image is crashed.",
+        "fixed_in": [],
+        "id": "GHSA-rr9w-vmjp-9cg9",
+        "link": "https://osv.dev/vulnerability/GHSA-rr9w-vmjp-9cg9",
+        "source": "osv",
+        "summary": null,
+        "withdrawn": null
+      }
+    ]
+  },
+  {
+    "package": "pip",
+    "version": "26.3.1",
+    "url": "https://pypi.org/pypi/pip/26.3.1/json",
+    "license": "MIT",
+    "vulnerabilities": []
+  },
+  {
+    "package": "pluggy",
+    "version": "1.7.0",
+    "url": "https://pypi.org/pypi/pluggy/1.7.0/json",
+    "license": "MIT",
+    "vulnerabilities": []
+  },
+  {
+    "package": "protobuf",
+    "version": "7.37.1",
+    "url": "https://pypi.org/pypi/protobuf/7.37.1/json",
+    "license": "BSD-3-Clause",
+    "vulnerabilities": []
+  },
+  {
+    "package": "pyarrow",
+    "version": "26.0.1",
+    "url": "https://pypi.org/pypi/pyarrow/26.0.1/json",
+    "license": "Apache-2.0",
+    "vulnerabilities": []
+  },
+  {
+    "package": "pydeck",
+    "version": "0.9.4",
+    "url": "https://pypi.org/pypi/pydeck/0.9.4/json",
+    "license": "Apache License 2.0",
+    "vulnerabilities": []
+  },
+  {
+    "package": "Pygments",
+    "version": "2.21.1",
+    "url": "https://pypi.org/pypi/Pygments/2.21.1/json",
+    "license": "BSD-2-Clause",
+    "vulnerabilities": []
+  },
+  {
+    "package": "pytest",
+    "version": "9.2.0",
+    "url": "https://pypi.org/pypi/pytest/9.2.0/json",
+    "license": "MIT",
+    "vulnerabilities": []
+  },
+  {
+    "package": "python-dateutil",
+    "version": "4.0.0",
+    "url": "https://pypi.org/pypi/python-dateutil/4.0.0/json",
+    "license": "BSD-3-Clause",
+    "vulnerabilities": []
+  },
+  {
+    "package": "python-multipart",
+    "version": "0.0.37",
+    "url": "https://pypi.org/pypi/python-multipart/0.0.37/json",
+    "license": "Apache-2.0",
+    "vulnerabilities": []
+  },
+  {
+    "package": "referencing",
+    "version": "0.37.0",
+    "url": "https://pypi.org/pypi/referencing/0.37.0/json",
+    "license": "MIT",
+    "vulnerabilities": []
+  },
+  {
+    "package": "requests",
+    "version": "2.34.2",
+    "url": "https://pypi.org/pypi/requests/2.34.2/json",
+    "license": "Apache-2.0",
+    "vulnerabilities": []
+  },
+  {
+    "package": "rpds-py",
+    "version": "2026.12.2",
+    "url": "https://pypi.org/pypi/rpds-py/2026.12.2/json",
+    "license": "MIT",
+    "vulnerabilities": []
+  },
+  {
+    "package": "scipy",
+    "version": "1.18.1",
+    "url": "https://pypi.org/pypi/scipy/1.18.1/json",
+    "license": "Copyright (c) 2001-2002 Enthought, Inc. 2003, SciPy Developers.",
+    "vulnerabilities": []
+  },
+  {
+    "package": "starlette",
+    "version": "1.11.2",
+    "url": "https://pypi.org/pypi/starlette/1.11.2/json",
+    "license": "BSD-3-Clause",
+    "vulnerabilities": []
+  },
+  {
+    "package": "statsmodels",
+    "version": "0.15.0",
+    "url": "https://pypi.org/pypi/statsmodels/0.15.0/json",
+    "license": "BSD-3-Clause",
+    "vulnerabilities": []
+  },
+  {
+    "package": "streamlit",
+    "version": "1.69.0",
+    "url": "https://pypi.org/pypi/streamlit/1.69.0/json",
+    "license": "Apache-2.0",
+    "vulnerabilities": []
+  },
+  {
+    "package": "typing_extensions",
+    "version": "4.16.0",
+    "url": "https://pypi.org/pypi/typing_extensions/4.16.0/json",
+    "license": "PSF-2.0",
+    "vulnerabilities": []
+  },
+  {
+    "package": "tzdata",
+    "version": "2026.6",
+    "url": "https://pypi.org/pypi/tzdata/2026.6/json",
+    "license": "Apache-2.0",
+    "vulnerabilities": []
+  },
+  {
+    "package": "urllib3",
+    "version": "2.8.1",
+    "url": "https://pypi.org/pypi/urllib3/2.8.1/json",
+    "license": "MIT",
+    "vulnerabilities": []
+  },
+  {
+    "package": "uvicorn",
+    "version": "0.58.0",
+    "url": "https://pypi.org/pypi/uvicorn/0.58.0/json",
+    "license": "BSD-3-Clause",
+    "vulnerabilities": []
+  },
+  {
+    "package": "watchdog",
+    "version": "7.1.1",
+    "url": "https://pypi.org/pypi/watchdog/7.1.1/json",
+    "license": "Apache-2.0",
+    "vulnerabilities": []
+  },
+  {
+    "package": "websockets",
+    "version": "17.4",
+    "url": "https://pypi.org/pypi/websockets/17.4/json",
+    "license": "BSD-3-Clause",
+    "vulnerabilities": []
+  },
+  {
+    "package": "wrapt",
+    "version": "2.5.2",
+    "url": "https://pypi.org/pypi/wrapt/2.5.2/json",
+    "license": "BSD-2-Clause",
+    "vulnerabilities": []
+  }
+]
