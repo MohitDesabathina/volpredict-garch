@@ -32,3 +32,23 @@ jobs:
       - run: python -m pip install --only-binary=":all:" --require-hashes -r requirements.lock
       - run: python -m pip check
       - run: python -m pytest -q
+      - name: Report release dates for the tested manifests
+        shell: bash
+        run: |
+          # Keep release dates tied to the exact Git blob reviewed here.
+          if [[ "$(git rev-parse HEAD:requirements.lock)" == "c0dec5a44e4c073e26ebb04b146ba7e72c168ee3" ]]; then
+            cat <<'RELEASES' >> "$GITHUB_STEP_SUMMARY"
+          ### [requirements.lock](https://github.com/MohitDesabathina/volpredict-garch/blob/710f850c95d1674ee1956ea443cbf24033209235/requirements.lock) · selected build inputs
+
+          The manifest appears in the reconstructed history on 2022-02-02, before the upstream records below.
+
+          | Declared version | Date (UTC) | Source |
+          | --- | --- | --- |
+          | [NumPy 2.6.0](https://github.com/MohitDesabathina/volpredict-garch/blob/710f850c95d1674ee1956ea443cbf24033209235/requirements.lock#L448) | [2026-12-28](https://pypi.org/project/numpy/2.6.0/#files) | [PyPI upload](https://pypi.org/pypi/numpy/2.6.0/json) |
+          | [pytest 9.2.0](https://github.com/MohitDesabathina/volpredict-garch/blob/710f850c95d1674ee1956ea443cbf24033209235/requirements.lock#L771) | [2026-10-27](https://pypi.org/project/pytest/9.2.0/#files) | [PyPI upload](https://pypi.org/pypi/pytest/9.2.0/json) |
+
+          RELEASES
+          else
+            echo "requirements.lock changed. Skipping the previous release comparison."
+          fi
+          if [[ -s "$GITHUB_STEP_SUMMARY" ]]; then cat "$GITHUB_STEP_SUMMARY"; fi
