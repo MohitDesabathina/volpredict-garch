@@ -1,4 +1,8 @@
-# volpredict
+# VolPredict · Volatility Forecasts
+
+Compare GARCH, GJR, EGARCH and HAR-RV volatility forecasts with a simple benchmark. Inspect the loss difference in each refit window to see whether a model’s advantage persists across periods.
+
+[Implementation](engine.py) · [Tests](tests/test_diagnostics.py) · [Specification](SPEC.md) · [Screenshot](docs/light.png)
 
 Inspect a challenger by refit window. A rising line means lower QLIKE than the trailing mean. Day numbers run from the first held-out forecast. Overshoot is zero without breaches. The CSV reports all four windows. This retrospective comparison uses one session-local fit per unchanged input. Treat selection on the scoring sample as exploratory.
 
@@ -15,3 +19,7 @@ Only save synthetic settings. Settings live in .runtime/scenario.db. Keep the lo
 Change the seed and realized variance noise. Seed 17 at 35% log noise gave HAR-RV a QLIKE reduction of 0.0130 against Naive, with four models in the 90% set. Results depend on the sample. Read the loss and tail table together. The download includes signed lower return thresholds. Diebold–Mariano uses a Bartlett covariance estimate with five lags and a two-sided normal approximation. The confidence set uses 499 bootstrap replications and block size six.
 
 For session-only UTF-8 CSV, header return,rv followed by 500–2000 daily rows in chronological order under 100 KB. Units are percentage points (absolute return at most 30) and squared points (RV from 0.0001 to 1000). Order is assumed. Use variable data. Forecasts condition on the preceding 400 observations at each refit and update between refits.
+
+## Project history
+
+Some Git dates represent reconstructed portfolio milestones and may differ from actual development dates. [Development notes](STATUS.md) record local checks and limitations.
